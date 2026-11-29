@@ -26,7 +26,7 @@ async function loginAndGoToEvents(page){
     await page.locator("#email").fill(creds.email)
     await page.getByPlaceholder("••••••").fill(creds.password)
     await page.getByRole("button", {name: 'Sign In'}).click()
-    await expect(page.locator("#event-card").last()).toBeVisible()
+    await expect(page.locator("#event-card").first()).toBeVisible()
     await page.goto(`${BASE_URL}/events`)
 }
 test("Test 1 — Banner IS visible when 6 events are returned", async({page})=>{

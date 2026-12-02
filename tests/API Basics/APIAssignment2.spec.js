@@ -8,7 +8,7 @@ async function login(page, guser){
     await page.getByPlaceholder("you@email.com").fill(guser.email)
     await page.getByPlaceholder("••••••").fill(guser.password)
     await page.getByRole("button", {name: 'Sign In'}).click()
-    await expect(page.locator("#event-card").last()).toBeVisible()
+    await expect(page.locator("#event-card").first()).toBeVisible()
 }
 test("Access Denied Validation", async ({page}) => {
     //Step 1 — Login as Yahoo user via API
@@ -49,7 +49,7 @@ test("Access Denied Validation", async ({page}) => {
     //Step 4 — Login as Gmail user via browser UI
     await login(page,gmailPayLoad)
     //Step 5 — Navigate to Yahoo's booking URL as Gmail user
-    await page.goto(`https://eventhub.rahulshettyacademy.com/bookings/${yahooBookingID}`, {waitUntil: 'networkidle'})
+    await page.goto(`https://eventhub.rahulshettyacademy.com/bookings/${yahooBookingID}`,{waitUntil: 'networkidle'})
     //Step 6 — Validate Access Denied
     await expect(page.getByText("Access Denied")).toBeVisible()
     await expect(page.getByText("You are not authorized to view this booking.")).toBeVisible()
